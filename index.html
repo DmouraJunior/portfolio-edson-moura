@@ -27,7 +27,7 @@
       --max: 1160px;
     }
 
-    * { box-sizing: border-box; }
+- { box-sizing: border-box; }
     html { scroll-behavior: smooth; scroll-padding-top: 88px; }
     body {
       margin: 0;
@@ -477,8 +477,11 @@
           <!-- SIMPA -->
           <article class="project-card reveal">
             <div class="project-visual">
-              <img class="project-screenshot" src="simpa.png" alt="Imagem real do sistema SIMPA">
-              <div class="visual-caption">Tela real do sistema SIMPA</div>
+              <video class="project-video" controls playsinline preload="metadata" poster="simpa.png" aria-label="Demonstração em vídeo do sistema SIMPA">
+                <source src="simpa.mp4" type="video/mp4">
+                Seu navegador não consegue reproduzir este vídeo.
+              </video>
+              <div class="visual-caption">Demonstração em vídeo do sistema SIMPA</div>
             </div>
             <div class="project-content">
               <span class="project-label">Monitoramento · Gestão</span>
