@@ -259,6 +259,75 @@
     .reveal { opacity: 0; transform: translateY(18px); transition: opacity .65s ease, transform .65s ease; }
     .reveal.visible { opacity: 1; transform: translateY(0); }
 
+    /* Vídeo da Central de Chamados */
+    .project-video {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      max-height: 260px;
+      border-radius: 10px;
+      background: #081426;
+      object-fit: contain;
+    }
+
+    /* Visualizador ampliado das imagens */
+    .project-screenshot {
+      cursor: zoom-in;
+      transition: transform .2s ease;
+    }
+    .project-screenshot:hover { transform: scale(1.015); }
+    .image-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 30px;
+      background: rgba(3, 10, 20, .94);
+      backdrop-filter: blur(7px);
+    }
+    .image-lightbox.open { display: flex; }
+    .image-lightbox img {
+      display: block;
+      max-width: min(96vw, 1500px);
+      max-height: 90vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 10px;
+      box-shadow: 0 25px 80px rgba(0,0,0,.5);
+    }
+    .lightbox-close {
+      position: absolute;
+      top: 18px;
+      right: 24px;
+      width: 48px;
+      height: 48px;
+      border: 1px solid rgba(255,255,255,.3);
+      border-radius: 50%;
+      color: white;
+      background: rgba(255,255,255,.1);
+      font-size: 30px;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .lightbox-hint {
+      position: absolute;
+      bottom: 16px;
+      left: 0;
+      right: 0;
+      color: rgba(255,255,255,.7);
+      text-align: center;
+      font-size: 12px;
+    }
+    @media (max-width: 680px) {
+      .image-lightbox { padding: 14px; }
+      .image-lightbox img { max-width: 100%; max-height: 84vh; }
+      .lightbox-close { top: 10px; right: 10px; }
+      .project-video { max-height: 220px; }
+    }
+
     @media (max-width: 900px) {
       .hero { min-height: auto; }
       .hero-grid { grid-template-columns: 1fr .72fr; gap: 25px; }
@@ -401,7 +470,7 @@
             <h2>Projetos em destaque.</h2>
             <p>Uma seleção de soluções desenvolvidas para apoiar a gestão, a comunicação e o acompanhamento de atividades.</p>
           </div>
-          <div class="project-count">04 projetos apresentados</div>
+          <div class="project-count">07 projetos apresentados</div>
         </div>
 
         <div class="project-grid">
@@ -436,8 +505,11 @@
           <!-- CENTRAL DE CHAMADOS -->
           <article class="project-card reveal">
             <div class="project-visual preview-tickets">
-              <img class="project-screenshot" src="central.png" alt="Imagem real da Central de Chamados DGF">
-              <div class="visual-caption">Tela real da Central de Chamados DGF</div>
+              <video class="project-video" controls playsinline preload="metadata" poster="central.png" aria-label="Demonstração em vídeo da Central de Chamados DGF">
+                <source src="ccdgf.mp4" type="video/mp4">
+                Seu navegador não consegue reproduzir este vídeo.
+              </video>
+              <div class="visual-caption">Demonstração em vídeo da Central de Chamados DGF</div>
             </div>
             <div class="project-content">
               <span class="project-label">Atendimento · Organização</span>
@@ -459,6 +531,49 @@
               <h3>KPI DGF</h3>
               <p>Sistema de registro e valorização de conquistas dos colaboradores, com cadastro de realizações, descrição dos reconhecimentos e visão de destaque por meio de indicadores e ranking.</p>
               <div class="project-foot"><span class="project-type">Sistema de gestão</span><a class="project-link" href="https://script.google.com/macros/s/AKfycbwvHExNcgn5FTXqnedvarsfCfy_NQ6xcduWmtIlP4L8D_fLU4mdnOAr65VlW5pxG46R/exec" target="_blank" rel="noopener noreferrer">Acessar sistema <span>↗</span></a></div>
+            </div>
+          </article>
+
+          <!-- SISTEMA DE FÉRIAS DGF -->
+          <article class="project-card reveal">
+            <div class="project-visual">
+              <img class="project-screenshot" src="ferias.png" alt="Imagem real do Sistema de Férias da Equipe DGF">
+              <div class="visual-caption">Tela real do Sistema de Férias DGF</div>
+            </div>
+            <div class="project-content">
+              <span class="project-label">Gestão de Pessoas · Planejamento</span>
+              <h3>Sistema de Férias da Equipe DGF</h3>
+              <p>Sistema desenvolvido para apoiar a organização e o acompanhamento do planejamento de férias dos integrantes da equipe DGF.</p>
+              <div class="project-foot"><span class="project-type">Sistema web</span><a class="project-link" href="https://diretoriafinanceira.github.io/sistema-ferias-dgf/" target="_blank" rel="noopener noreferrer">Acessar sistema <span>↗</span></a></div>
+            </div>
+          </article>
+
+          <!-- MB PRÉ-MOLDADOS -->
+          <article class="project-card reveal">
+            <div class="project-visual">
+              <img class="project-screenshot" src="mb.png" alt="Imagem real do sistema MB Pré-moldados">
+              <div class="visual-caption">Tela real do sistema MB Pré-moldados</div>
+            </div>
+            <div class="project-content">
+              <span class="project-label">Gestão · Soluções empresariais</span>
+              <h3>MB Pré-moldados</h3>
+              <p>Aplicação desenvolvida para a MB Pré-moldados, com ambiente digital dedicado às rotinas e necessidades do negócio.</p>
+              <div class="project-foot"><span class="project-type">Sistema web</span><a class="project-link" href="https://script.google.com/macros/s/AKfycbwlX2YXGawlCyIptdQMGLbiS23JUJVvap8UL_sqruHez2SkmQBEnx7JOXC7rJWzQRFh/exec" target="_blank" rel="noopener noreferrer">Acessar sistema <span>↗</span></a></div>
+            </div>
+          </article>
+
+          <!-- AGENDA CCF -->
+          <article class="project-card reveal">
+            <div class="project-visual">
+              <img class="project-screenshot" src="agenda.png" alt="Imagem real da Agenda CCF">
+              <div class="visual-caption">Tela real da Agenda CCF</div>
+            </div>
+            <div class="project-content">
+              <span class="project-label">Agenda · Organização</span>
+              <h3>Agenda CCF</h3>
+              <p>Agenda digital desenvolvida para centralizar compromissos e facilitar a organização e o acompanhamento da programação da CCF.</p>
+              <div class="project-foot"><span class="project-type">Sistema interno</span><a class="project-link" href="http://10.16.8.120:5001" target="_blank" rel="noopener noreferrer">Acessar na rede interna <span>↗</span></a></div>
+              <div class="project-note">O endereço utiliza um IP de rede privada. O acesso pode exigir conexão à rede interna da organização ou VPN.</div>
             </div>
           </article>
         </div>
@@ -503,6 +618,12 @@
     </div>
   </footer>
 
+  <div class="image-lightbox" id="imageLightbox" role="dialog" aria-modal="true" aria-label="Imagem ampliada">
+    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Fechar imagem">&times;</button>
+    <img id="lightboxImage" src="" alt="">
+    <div class="lightbox-hint">Clique fora da imagem ou pressione ESC para fechar</div>
+  </div>
+
   <script>
     // Menu responsivo
     const menuToggle = document.getElementById('menuToggle');
@@ -538,6 +659,44 @@
     } else {
       revealItems.forEach(item => item.classList.add('visible'));
     }
+
+    // Abrir imagens do portfólio em tamanho ampliado
+    const imageLightbox = document.getElementById('imageLightbox');
+    const lightboxImage = document.getElementById('lightboxImage');
+    const lightboxClose = document.getElementById('lightboxClose');
+
+    function closeLightbox() {
+      imageLightbox.classList.remove('open');
+      lightboxImage.src = '';
+      document.body.style.overflow = '';
+    }
+
+    document.querySelectorAll('.project-screenshot').forEach(image => {
+      image.addEventListener('click', () => {
+        lightboxImage.src = image.currentSrc || image.src;
+        lightboxImage.alt = image.alt || 'Imagem ampliada do projeto';
+        imageLightbox.classList.add('open');
+        document.body.style.overflow = 'hidden';
+        lightboxClose.focus();
+      });
+      image.setAttribute('tabindex', '0');
+      image.setAttribute('role', 'button');
+      image.setAttribute('aria-label', 'Ampliar imagem: ' + (image.alt || 'imagem do projeto'));
+      image.addEventListener('keydown', event => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          image.click();
+        }
+      });
+    });
+
+    lightboxClose.addEventListener('click', closeLightbox);
+    imageLightbox.addEventListener('click', event => {
+      if (event.target === imageLightbox) closeLightbox();
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && imageLightbox.classList.contains('open')) closeLightbox();
+    });
   </script>
 </body>
 </html>
